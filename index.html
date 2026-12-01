@@ -180,7 +180,7 @@
     <header
         class="mobile-header-safe lg:hidden fixed top-0 left-0 right-0 bg-white dark:bg-surface-dark border-b border-border-light dark:border-border-dark flex items-center justify-between px-4 z-30 transition-colors duration-300">
         <div class="flex items-center gap-3">
-            <svg class="w-8 h-8 flex-shrink-0 drop-shadow-[0_0_8px_rgba(225,48,108,0.35)]" viewBox="0 0 24 24"
+            <svg aria-hidden="true" focusable="false" class="w-8 h-8 flex-shrink-0 drop-shadow-[0_0_8px_rgba(225,48,108,0.35)]" viewBox="0 0 24 24"
                 fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="2" y="2" width="20" height="20" rx="6" stroke="url(#instagram_gradient_mobile)"
                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -210,34 +210,34 @@
                     class="px-2 py-1 rounded-md text-[10px] font-bold transition-all bg-white dark:bg-surface-dark-2 text-primary shadow-sm border border-primary/20">IT</button>
             </div>
 
-            <button id="btn-refresh-mob" onclick="startAnalysis(true)"
+<button id="btn-refresh-mob" type="button" onclick="startAnalysis(true)" aria-label="Aggiorna analisi" data-i18n-aria-label="mobile_refresh"
                 class="p-2 rounded-xl text-primary hover:bg-primary/10 transition-all" title="Aggiorna">
-                <span class="material-icons-round text-2xl">refresh</span>
+                <span class="material-icons-round text-2xl" aria-hidden="true">refresh</span>
             </button>
 
-            <button id="mobile-bookmark-btn" onclick="return openBookmarkProfile()" type="button"
-                class="p-1.5 rounded-xl text-gray-500 hover:bg-gray-100 dark:hover:bg-white/5 transition-all"
+<button id="mobile-bookmark-btn" onclick="return openBookmarkProfile()" type="button" aria-label="Apri profilo salvato" data-i18n-aria-label="mobile_bookmark"
+class="p-1.5 rounded-xl text-gray-500 hover:bg-gray-100 dark:hover:bg-white/5 transition-all"
                 title="Apri segnalibro">
-                <span id="mobile-bookmark-icon" class="material-icons-round text-2xl">bookmark_border</span>
+                <span id="mobile-bookmark-icon" class="material-icons-round text-2xl" aria-hidden="true">bookmark_border</span>
             </button>
-            <button onclick="toggleMobileMenu()" type="button"
-                class="p-1.5 rounded-xl text-gray-500 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
-                <span class="material-icons-round text-2xl">menu</span>
+<button onclick="toggleMobileMenu()" type="button" aria-label="Apri menu" data-i18n-aria-label="open_menu" aria-controls="sidebar" aria-expanded="false"
+                class="relative z-[60] p-1.5 rounded-xl text-gray-500 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
+                <span class="material-icons-round text-2xl" aria-hidden="true">menu</span>
             </button>
         </div>
     </header>
 
     <!-- Mobile Menu Backdrop -->
-    <div id="mobile-menu-backdrop" onclick="toggleMobileMenu()"
-        class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden opacity-0 transition-opacity duration-300 lg:hidden">
+    <div id="mobile-menu-backdrop" aria-hidden="true" onclick="toggleMobileMenu()"
+        class="fixed inset-0 bg-black/50 backdrop-blur-sm z-20 hidden opacity-0 transition-opacity duration-300 lg:hidden">
     </div>
 
     <!-- Sidebar Navigation -->
     <nav id="sidebar"
         class="fixed lg:static inset-y-0 left-0 z-50 w-64 bg-gray-50 dark:bg-surface-dark border-r border-gray-200 dark:border-border-dark flex flex-col h-full transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-2xl lg:shadow-none">
-        <div class="h-24 flex items-center justify-center lg:justify-start lg:px-8 border-b border-gray-200 dark:border-border-dark/50 cursor-pointer"
-            onclick="showPage('landing')">
-            <svg class="w-10 h-10 flex-shrink-0 shadow-glow rounded-xl transition-transform hover:scale-105"
+        <button type="button" aria-label="FollowCheck, pagina iniziale" onclick="showPage('landing')"
+            class="h-24 w-full p-0 flex items-center justify-center lg:justify-start lg:px-8 border-b border-gray-200 dark:border-border-dark/50 bg-transparent border-x-0 border-t-0 text-inherit cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <svg aria-hidden="true" focusable="false" class="w-10 h-10 flex-shrink-0 shadow-glow rounded-xl transition-transform hover:scale-105"
                 viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="2" y="2" width="20" height="20" rx="6" stroke="url(#instagram_gradient_sidebar)"
                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -256,32 +256,32 @@
                 </defs>
             </svg>
             <span
-                class="ml-3 font-display font-bold text-xl tracking-tight text-gray-900 dark:text-white">FollowCheck</span>
-        </div>
+                    class="ml-3 font-display font-bold text-xl tracking-tight text-gray-900 dark:text-white">FollowCheck</span>
+        </button>
 
         <div class="flex-1 py-6 space-y-2 px-4 overflow-y-auto custom-scrollbar">
-            <a id="nav-landing" onclick="showPage('landing')"
-                class="nav-item flex items-center px-4 py-3 rounded-xl transition-all duration-300 cursor-pointer">
+<button type="button" id="nav-landing" onclick="showPage('landing')"
+                class="nav-item w-full text-left bg-transparent border-0 flex items-center px-4 py-3 rounded-xl transition-all duration-300 cursor-pointer">
                 <span class="material-icons-round text-2xl group-hover:scale-110 transition-transform">home</span>
-                <span class="ml-3" data-i18n="dashboard_title">Home</span>
-            </a>
-            <a id="nav-results" onclick="showPage('results')"
-                class="nav-item flex items-center px-4 py-3 rounded-xl transition-all duration-300 cursor-pointer">
+<span class="ml-3" data-i18n="dashboard_title">Home</span>
+            </button>
+<button type="button" id="nav-results" onclick="showPage('results')"
+                class="nav-item w-full text-left bg-transparent border-0 flex items-center px-4 py-3 rounded-xl transition-all duration-300 cursor-pointer">
                 <span class="material-icons-round text-2xl group-hover:scale-110 transition-transform">people</span>
-                <span class="ml-3" data-i18n="side_list_title">Non-Followers</span>
-            </a>
-            <a id="nav-dashboard" onclick="showPage('dashboard')"
-                class="nav-item flex items-center px-4 py-3 rounded-xl transition-all duration-300 cursor-pointer text-gray-400 hover:bg-white/5 group">
+<span class="ml-3" data-i18n="side_list_title">Non-Followers</span>
+            </button>
+<button type="button" id="nav-dashboard" onclick="showPage('dashboard')"
+                class="nav-item w-full text-left bg-transparent border-0 flex items-center px-4 py-3 rounded-xl transition-all duration-300 cursor-pointer text-gray-400 hover:bg-white/5 group">
                 <span class="material-icons-round text-2xl group-hover:scale-110 transition-transform">history</span>
                 <span class="ml-3" data-i18n="side_history_title">History</span>
-            </a>
+            </button>
         </div>
 
         <div class="px-6 py-4 border-t border-gray-200 dark:border-border-dark mt-auto space-y-4">
             <!-- Theme Toggle -->
             <button onclick="toggleTheme()"
                 class="flex items-center gap-3 w-full px-4 py-3 rounded-xl bg-white dark:bg-surface-dark-2 border border-gray-200 dark:border-white/5 text-gray-500 dark:text-gray-400 hover:text-primary transition-all shadow-md active:scale-95 group">
-                <span class="material-icons-round text-xl group-hover:rotate-12 transition-transform"
+                <span class="material-icons-round text-xl group-hover:rotate-12 transition-transform" aria-hidden="true"
                     id="side-theme-icon">dark_mode</span>
                 <span
                     class="text-sm font-medium text-gray-900 dark:text-white group-hover:text-primary dark:group-hover:text-white transition-colors"
@@ -289,14 +289,14 @@
             </button>
 
             <!-- Privacy & Transparency Link -->
-            <a onclick="showPage('privacy')"
-                class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-200 dark:hover:bg-surface-dark-2 transition-colors group cursor-pointer">
-                <span
+            <button type="button" id="nav-privacy" onclick="showPage('privacy')"
+                class="nav-item w-full text-left bg-transparent border-0 flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-200 dark:hover:bg-surface-dark-2 transition-colors group cursor-pointer">
+                <span aria-hidden="true"
                     class="material-icons-round text-gray-400 dark:text-gray-500 group-hover:text-primary transition-colors">security</span>
-                <span
+<span
                     class="text-sm font-medium text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white transition-colors"
                     data-i18n="help_privacy">Privacy & Trasparenza</span>
-            </a>
+            </button>
         </div>
     </nav>
 
@@ -339,9 +339,8 @@
         <div id="page-landing" class="w-full animate-fadeIn relative z-10">
             <!-- Hero Section -->
             <div class="max-w-4xl mx-auto text-center mb-12 pt-8">
-                <div class="inline-flex items-center justify-center mb-6 shadow-xl shadow-pink-500/20 rounded-3xl active:scale-95 transition-transform cursor-pointer"
-                    onclick="showPage('landing')">
-                    <svg class="w-20 h-20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <div class="inline-flex items-center justify-center mb-6 shadow-xl shadow-pink-500/20 rounded-3xl">
+                    <svg aria-hidden="true" focusable="false" class="w-20 h-20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <rect x="2" y="2" width="20" height="20" rx="6" stroke="url(#instagram_gradient_hero)"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                         <path
@@ -380,13 +379,16 @@
 
             <!-- Upload Grid (Two Columns) -->
             <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-                <div id="drop-followers" onclick="document.getElementById('file-followers').click()"
-                    class="group relative bg-white dark:bg-surface-dark border border-gray-200 dark:border-border-dark rounded-2xl p-8 text-center hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 cursor-pointer flex flex-col items-center justify-center h-64 active:scale-[0.98]">
+                <div id="drop-followers" role="button" tabindex="0" aria-labelledby="upload-followers-label"
+                    aria-controls="file-followers"
+                    onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault();document.getElementById('file-followers').click()}"
+                    onclick="document.getElementById('file-followers').click()"
+                    class="group relative bg-white dark:bg-surface-dark border border-gray-200 dark:border-border-dark rounded-2xl p-8 text-center hover:border-primary/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 cursor-pointer flex flex-col items-center justify-center h-64 active:scale-[0.98]">
                     <div
                         class="w-16 h-16 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center mb-4 group-hover:bg-primary/10 transition-colors">
                         <span class="material-icons-round text-3xl text-gray-400 group-hover:text-primary">group</span>
                     </div>
-                    <h3 class="text-xl font-display font-bold text-gray-900 dark:text-white mb-2"
+                    <h3 id="upload-followers-label" class="text-xl font-display font-bold text-gray-900 dark:text-white mb-2"
                         data-i18n="upload_followers">Carica
                         Follower</h3>
                     <span
@@ -396,14 +398,17 @@
                     </div>
                 </div>
 
-                <div id="drop-following" onclick="document.getElementById('file-following').click()"
-                    class="group relative bg-white dark:bg-surface-dark border border-gray-200 dark:border-border-dark rounded-2xl p-8 text-center hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 cursor-pointer flex flex-col items-center justify-center h-64 active:scale-[0.98]">
+                <div id="drop-following" role="button" tabindex="0" aria-labelledby="upload-following-label"
+                    aria-controls="file-following"
+                    onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault();document.getElementById('file-following').click()}"
+                    onclick="document.getElementById('file-following').click()"
+                    class="group relative bg-white dark:bg-surface-dark border border-gray-200 dark:border-border-dark rounded-2xl p-8 text-center hover:border-primary/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 cursor-pointer flex flex-col items-center justify-center h-64 active:scale-[0.98]">
                     <div
                         class="w-16 h-16 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center mb-4 group-hover:bg-primary/10 transition-colors">
                         <span
                             class="material-icons-round text-3xl text-gray-400 group-hover:text-primary">person_add</span>
                     </div>
-                    <h3 class="text-xl font-display font-bold text-gray-900 dark:text-white mb-2"
+                    <h3 id="upload-following-label" class="text-xl font-display font-bold text-gray-900 dark:text-white mb-2"
                         data-i18n="upload_following">Carica
                         Seguiti</h3>
                     <span
@@ -568,18 +573,18 @@
             </div>
 
             <!-- Hidden file inputs -->
-            <input type="file" id="file-followers" accept=".json" class="hidden"
-                onchange="handleFileSelect('followers')">
-            <input type="file" id="file-following" accept=".json" class="hidden"
-                onchange="handleFileSelect('following')">
+<input type="file" id="file-followers" accept=".json,application/json" class="hidden"
+                aria-labelledby="upload-followers-label" onchange="handleFileSelect('followers')">
+<input type="file" id="file-following" accept=".json,application/json" class="hidden"
+                aria-labelledby="upload-following-label" onchange="handleFileSelect('following')">
         </div>
 
         <div id="page-results" class="hidden-page w-full animate-fadeIn relative z-10">
             <!-- Summary Cards Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
                 <!-- Total Followers -->
-                <div onclick="showCardList('followers')"
-                    class="bg-white dark:bg-surface-dark p-6 rounded-3xl border border-gray-200 dark:border-border-dark material-card-hover relative overflow-hidden group shadow-sm cursor-pointer active:scale-[0.97]">
+                <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showCardList('followers')}" onclick="showCardList('followers')"
+                    class="bg-white dark:bg-surface-dark p-6 rounded-3xl border border-gray-200 dark:border-border-dark material-card-hover relative overflow-hidden group shadow-sm cursor-pointer active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                     <div
                         class="absolute -right-4 -bottom-4 w-24 h-24 bg-primary opacity-[0.03] rounded-full blur-2xl group-hover:opacity-[0.06] transition-opacity">
                     </div>
@@ -603,8 +608,8 @@
                 </div>
 
                 <!-- Following -->
-                <div onclick="showCardList('following')"
-                    class="bg-white dark:bg-surface-dark p-6 rounded-3xl border border-gray-200 dark:border-border-dark material-card-hover relative overflow-hidden group shadow-sm cursor-pointer active:scale-[0.97]">
+                <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showCardList('following')}" onclick="showCardList('following')"
+                    class="bg-white dark:bg-surface-dark p-6 rounded-3xl border border-gray-200 dark:border-border-dark material-card-hover relative overflow-hidden group shadow-sm cursor-pointer active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                     <div
                         class="absolute -right-4 -bottom-4 w-24 h-24 bg-secondary opacity-[0.03] rounded-full blur-2xl group-hover:opacity-[0.06] transition-opacity">
                     </div>
@@ -627,8 +632,8 @@
                 </div>
 
                 <!-- Not Following Back -->
-                <div onclick="showCardList('not-following-back')"
-                    class="bg-white dark:bg-surface-dark p-6 rounded-3xl border border-gray-200 dark:border-border-dark material-card-hover relative overflow-hidden group shadow-sm cursor-pointer active:scale-[0.97]">
+                <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showCardList('not-following-back')}" onclick="showCardList('not-following-back')"
+                    class="bg-white dark:bg-surface-dark p-6 rounded-3xl border border-gray-200 dark:border-border-dark material-card-hover relative overflow-hidden group shadow-sm cursor-pointer active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                     <div
                         class="absolute -right-4 -bottom-4 w-24 h-24 bg-red-500 opacity-[0.03] rounded-full blur-2xl group-hover:opacity-[0.06] transition-opacity">
                     </div>
@@ -651,8 +656,8 @@
                 </div>
 
                 <!-- Fans -->
-                <div onclick="showCardList('mutual')"
-                    class="bg-white dark:bg-surface-dark p-6 rounded-3xl border border-gray-200 dark:border-border-dark material-card-hover relative overflow-hidden group shadow-sm cursor-pointer active:scale-[0.97]">
+                <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showCardList('mutual')}" onclick="showCardList('mutual')"
+                    class="bg-white dark:bg-surface-dark p-6 rounded-3xl border border-gray-200 dark:border-border-dark material-card-hover relative overflow-hidden group shadow-sm cursor-pointer active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                     <div
                         class="absolute -right-4 -bottom-4 w-24 h-24 bg-tertiary opacity-[0.03] rounded-full blur-2xl group-hover:opacity-[0.06] transition-opacity">
                     </div>
@@ -702,9 +707,8 @@
                                 style="width: 0%"></div>
                         </div>
                         <p class="mt-4 text-[10px] text-gray-500 leading-relaxed relative z-10">
-                            <span data-i18n="stat_ratio_desc">Stai seguendo il</span> <span
-                                id="stat-ratio-percent">0%</span> <span data-i18n="stat_ratio_desc_2">della gente
-                                che ti segue.</span>
+<span data-i18n="stat_ratio_desc">Il rapporto follower/seguiti è del</span>&nbsp;<span
+                                id="stat-ratio-percent">0%</span><span data-i18n="stat_ratio_desc_2">.</span>
                         </p>
                     </div>
 
@@ -749,7 +753,7 @@
                             <div class="relative hidden md:block">
                                 <span
                                     class="material-icons-round absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm">search</span>
-                                <input type="text" oninput="handleSearch(this.value)"
+                                <input type="text" aria-label="Cerca utenti per username" data-i18n-aria-label="search_placeholder" oninput="handleSearch(this.value)"
                                     class="w-full max-w-[12rem] sm:max-w-[16rem] pl-9 pr-4 py-2 bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/5 rounded-xl text-xs text-gray-900 dark:text-white focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-gray-500 dark:placeholder:text-gray-600 focus:max-w-[16rem] sm:focus:max-w-[20rem]"
                                     data-i18n-placeholder="search_placeholder">
                             </div>
@@ -764,7 +768,7 @@
                         <div class="relative">
                             <span
                                 class="material-icons-round absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm">search</span>
-                            <input type="text" oninput="handleSearch(this.value)"
+                            <input type="text" aria-label="Cerca utenti per username" data-i18n-aria-label="search_placeholder" oninput="handleSearch(this.value)"
                                 class="w-full pl-9 pr-4 py-2 bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/5 rounded-xl text-xs text-gray-900 dark:text-white focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-gray-500 dark:placeholder:text-gray-600"
                                 data-i18n-placeholder="search_placeholder">
                         </div>
@@ -808,11 +812,11 @@
                         <span class="text-xs text-gray-500 font-medium" id="page-display"><span
                                 data-i18n="page_of">Pagina</span> 1 <span data-i18n="of_page">di</span> 1</span>
                         <div class="flex gap-2">
-                            <button id="btn-prev" onclick="changePage(-1)"
+                            <button id="btn-prev" type="button" aria-label="Pagina precedente" onclick="changePage(-1)"
                                 class="p-2 rounded-lg bg-white dark:bg-white/5 border border-gray-200 dark:border-white/5 text-gray-400 hover:text-primary transition-all disabled:opacity-20 active:scale-95">
                                 <span class="material-icons-round text-sm">chevron_left</span>
                             </button>
-                            <button id="btn-next" onclick="changePage(1)"
+                            <button id="btn-next" type="button" aria-label="Pagina successiva" onclick="changePage(1)"
                                 class="p-2 rounded-lg bg-white dark:bg-white/5 border border-gray-200 dark:border-white/5 text-gray-400 hover:text-primary transition-all disabled:opacity-20 active:scale-95">
                                 <span class="material-icons-round text-sm">chevron_right</span>
                             </button>
@@ -946,11 +950,11 @@
     </main>
 
 
-    <div id="toast" class="toast">
-        <div id="toast-icon"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div id="toast-icon" aria-hidden="true"></div>
         <div id="toast-message"></div>
     </div>
-    <div id="loading-overlay" class="loading-overlay hidden">
+    <div id="loading-overlay" class="loading-overlay hidden" role="status" aria-live="polite">
         <div class="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
         <p id="loading-message" class="mt-4 font-bold text-white"></p>
         <div class="w-48 h-1 bg-white/10 rounded-full mt-4 overflow-hidden">
@@ -959,10 +963,66 @@
     </div>
 
     <script>
+        function readStoredJson(key, fallback) {
+            try {
+                const value = localStorage.getItem(key);
+                return value ? JSON.parse(value) : fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function readStoredValue(key, fallback = null) {
+            try {
+                return localStorage.getItem(key) ?? fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function writeStoredValue(key, value) {
+            try {
+                localStorage.setItem(key, value);
+                return true;
+            } catch {
+                return false;
+            }
+        }
+
+        function removeStoredValue(key) {
+            try {
+                localStorage.removeItem(key);
+            } catch {
+                return false;
+            }
+            return true;
+        }
+
+        function escapeHtml(value) {
+            const element = document.createElement('span');
+            element.textContent = value ?? '';
+            return element.innerHTML;
+        }
+
+        function escapeHtmlAttribute(value) {
+            return String(value).replace(/[&<>"']/g, (character) => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[character]);
+        }
+
+        function calculateFollowerRatio(followersCount, followingCount) {
+            if (followingCount === 0) return followersCount > 0 ? 100 : 0;
+            return Math.round((followersCount / followingCount) * 100);
+        }
+
         const state = {
             followers: null,
             following: null,
-            history: JSON.parse(localStorage.getItem('followcheck_history') || '[]'),
+            history: Array.isArray(readStoredJson('followcheck_history', [])) ? readStoredJson('followcheck_history', []) : [],
             currentAnalysis: null,
             charts: { growth: null, ratio: null },
             view: {
@@ -973,10 +1033,10 @@
                 sortBy: 'index',
                 sortOrder: 'asc',
                 showVerifiedOnly: false,
-                bookmark: localStorage.getItem('followcheck_bookmark') || null,
-                hiddenUsers: JSON.parse(localStorage.getItem('followcheck_hidden') || '[]')
+                bookmark: readStoredValue('followcheck_bookmark'),
+                hiddenUsers: Array.isArray(readStoredJson('followcheck_hidden', [])) ? readStoredJson('followcheck_hidden', []) : []
             },
-            lang: localStorage.getItem('fc_lang') || 'it'
+            lang: readStoredValue('fc_lang', 'it')
         };
 
         const elements = {
@@ -1009,8 +1069,8 @@
                 table_user: "Username",
                 table_actions: "Azioni",
                 stat_ratio: "Statistiche",
-                stat_ratio_desc: "Stai seguendo il",
-                stat_ratio_desc_2: "della gente che ti segue.",
+                stat_ratio_desc: "Il rapporto follower/seguiti è del",
+                stat_ratio_desc_2: ".",
                 pro_tip: "Pro Tip",
                 improve_ratio: "Migliora il tuo Ratio",
                 improve_ratio_desc: "Mantieni un rapporto follower/seguendo equilibrato (>70%) per aumentare la tua visibilità.",
@@ -1088,6 +1148,10 @@
                 title_hide: "Nascondi",
                 title_open_profile: "Apri profilo",
                 search_placeholder: "Cerca utente...",
+                mobile_refresh: "Aggiorna analisi",
+                mobile_bookmark: "Apri profilo salvato",
+                open_menu: "Apri menu",
+                close_menu: "Chiudi menu",
                 err_invalid_file: "File non valido (usa .json)",
                 err_empty_file: "Nessun utente trovato nel file.",
                 err_parse_file: "Errore lettura JSON"
@@ -1114,8 +1178,8 @@
                 table_user: "Username",
                 table_actions: "Actions",
                 stat_ratio: "Statistics",
-                stat_ratio_desc: "You are following",
-                stat_ratio_desc_2: "of the people who follow you.",
+                stat_ratio_desc: "Your follower-to-following ratio is",
+                stat_ratio_desc_2: ".",
                 pro_tip: "Pro Tip",
                 improve_ratio: "Improve your Ratio",
                 improve_ratio_desc: "Maintain a healthy follower/following ratio (>70%) to boost your profile visibility.",
@@ -1193,6 +1257,10 @@
                 title_hide: "Hide",
                 title_open_profile: "Open profile",
                 search_placeholder: "Search user...",
+                mobile_refresh: "Refresh analysis",
+                mobile_bookmark: "Open saved profile",
+                open_menu: "Open menu",
+                close_menu: "Close menu",
                 err_invalid_file: "Invalid file (use .json)",
                 err_empty_file: "No users found in file.",
                 err_parse_file: "Error parsing JSON"
@@ -1243,6 +1311,10 @@
                 const key = el.getAttribute('data-i18n-placeholder');
                 if (t[key]) el.placeholder = t[key];
             });
+            document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+                const key = el.getAttribute('data-i18n-aria-label');
+                if (t[key]) el.setAttribute('aria-label', t[key]);
+            });
 
             // Dynamic Sort Labels
             const labelRecent = document.getElementById('sort-label-recent');
@@ -1255,7 +1327,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             updateTranslations();
             setLanguage(state.lang, true); // Correctly highlight active lang button without toast
-            const savedTheme = localStorage.getItem('fc_theme') || 'dark';
+            const savedTheme = readStoredValue('fc_theme', 'dark');
             document.documentElement.classList.toggle('dark', savedTheme === 'dark');
             const themeIcon = document.getElementById('side-theme-icon');
             if (themeIcon) themeIcon.textContent = savedTheme === 'dark' ? 'dark_mode' : 'light_mode';
@@ -1263,26 +1335,47 @@
             setupDragAndDrop();
             showPage('landing');
             updateMobileBookmarkButton();
+            syncMobileMenuInteractivity();
+            window.addEventListener('resize', syncMobileMenuInteractivity);
+            document.addEventListener('keydown', (event) => {
+                if (event.key !== 'Escape') return;
+                const menuButton = document.querySelector('button[aria-controls="sidebar"]');
+                if (menuButton?.getAttribute('aria-expanded') !== 'true') return;
+                toggleMobileMenu();
+                menuButton.focus();
+            });
         });
 
         function toggleTheme() {
             document.documentElement.classList.toggle('dark');
             const isDark = document.documentElement.classList.contains('dark');
-            localStorage.setItem('fc_theme', isDark ? 'dark' : 'light');
+            writeStoredValue('fc_theme', isDark ? 'dark' : 'light');
             const sideIcon = document.getElementById('side-theme-icon');
             if (sideIcon) sideIcon.textContent = isDark ? 'dark_mode' : 'light_mode';
+        }
+
+        function syncMobileMenuInteractivity() {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar) sidebar.inert = window.innerWidth < 1024 && sidebar.classList.contains('-translate-x-full');
         }
 
         function toggleMobileMenu() {
             const sidebar = document.getElementById('sidebar');
             const backdrop = document.getElementById('mobile-menu-backdrop');
             const isClosed = sidebar.classList.contains('-translate-x-full');
+            const menuButton = document.querySelector('button[aria-controls="sidebar"]');
 
             if (isClosed) {
+                sidebar.inert = false;
+                menuButton?.setAttribute('aria-expanded', 'true');
+                menuButton?.setAttribute('aria-label', translations[state.lang].close_menu);
                 sidebar.classList.remove('-translate-x-full');
                 backdrop.classList.remove('hidden');
                 setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
             } else {
+                sidebar.inert = window.innerWidth < 1024;
+                menuButton?.setAttribute('aria-expanded', 'false');
+                menuButton?.setAttribute('aria-label', translations[state.lang].open_menu);
                 sidebar.classList.add('-translate-x-full');
                 backdrop.classList.add('opacity-0');
                 setTimeout(() => backdrop.classList.add('hidden'), 300);
@@ -1291,9 +1384,14 @@
 
         function setLanguage(l, silent = false) {
             state.lang = l;
-            localStorage.setItem('fc_lang', l);
+            writeStoredValue('fc_lang', l);
             updateTranslations();
             updateMobileBookmarkButton();
+            const menuButton = document.querySelector('button[aria-controls="sidebar"]');
+            if (menuButton) {
+                const menuLabel = menuButton.getAttribute('aria-expanded') === 'true' ? translations[l].close_menu : translations[l].open_menu;
+                menuButton.setAttribute('aria-label', menuLabel);
+            }
 
             // Update UI buttons
             const btnEn = document.getElementById('lang-btn-en');
@@ -1331,16 +1429,19 @@
             if (target) target.classList.remove('hidden-page');
 
             document.querySelectorAll('.nav-item').forEach(item => {
-                item.className = "nav-item flex items-center px-4 py-3 rounded-xl transition-all duration-300 cursor-pointer text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-white/5";
+                item.className = "nav-item w-full text-left bg-transparent border-0 flex items-center px-4 py-3 rounded-xl transition-all duration-300 cursor-pointer text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-white/5";
+                item.removeAttribute('aria-current');
             });
 
             const activeNav = document.getElementById(`nav-${pageId}`);
             if (activeNav) {
-                activeNav.className = "nav-item flex items-center px-4 py-3 rounded-xl transition-all duration-300 cursor-pointer bg-primary/10 text-primary border border-primary/20 shadow-[0_0_15px_rgba(225,48,108,0.1)] font-bold";
+                activeNav.className = "nav-item w-full text-left bg-transparent border-0 flex items-center px-4 py-3 rounded-xl transition-all duration-300 cursor-pointer bg-primary/10 text-primary border border-primary/20 shadow-[0_0_15px_rgba(225,48,108,0.1)] font-bold";
+                activeNav.setAttribute('aria-current', 'page');
             } else if (pageId === 'results' || pageId.startsWith('results-')) {
                 // Secondary check for results sub-pages
                 const resNav = document.getElementById('nav-results');
-                if (resNav) resNav.className = "nav-item flex items-center px-4 py-3 rounded-xl transition-all duration-300 cursor-pointer bg-primary/10 text-primary border border-primary/20 shadow-[0_0_15px_rgba(225,48,108,0.1)] font-bold";
+                if (resNav) resNav.className = "nav-item w-full text-left bg-transparent border-0 flex items-center px-4 py-3 rounded-xl transition-all duration-300 cursor-pointer bg-primary/10 text-primary border border-primary/20 shadow-[0_0_15px_rgba(225,48,108,0.1)] font-bold";
+                resNav.setAttribute('aria-current', 'page');
             }
 
             const mainContent = document.getElementById('main-content');
@@ -1370,7 +1471,7 @@
         }
 
         function handleFile(file, type) {
-            if (!file.name.endsWith('.json')) return showToast(translations[state.lang].err_invalid_file, 'error');
+            if (!file.name.toLowerCase().endsWith('.json')) return showToast(translations[state.lang].err_invalid_file, 'error');
             const reader = new FileReader();
             reader.onload = (e) => {
                 try {
@@ -1416,7 +1517,7 @@
                 if (followers.length > 0 && following.length > 0) {
                     const gSet = new Set(following.map(u => u.username.toLowerCase()));
                     const mutual = followers.filter(u => gSet.has(u.username.toLowerCase()));
-                    const ratio = Math.round((followers.length / Math.max(1, following.length)) * 100);
+                    const ratio = calculateFollowerRatio(followers.length, following.length);
                     const rate = Math.round((mutual.length / Math.max(1, followers.length)) * 100);
 
                     const elRatio = document.getElementById('landing-stat-ratio');
@@ -1424,7 +1525,7 @@
                     const elRate = document.getElementById('landing-stat-rate');
 
                     if (elRatio) elRatio.textContent = ratio + '%';
-                    if (elBar) elBar.style.width = ratio + '%';
+                    if (elBar) elBar.style.width = Math.min(100, Math.max(0, ratio)) + '%';
                     if (elRate) elRate.textContent = rate + '%';
 
                     // Also update some other counts if helpful
@@ -1596,7 +1697,7 @@
                     following: filteredFollowing,
                     notFollowingBack: notBack,
                     mutual: mutual,
-                    ratio: Math.round((filteredFollowers.length / Math.max(1, filteredFollowing.length)) * 100),
+                    ratio: calculateFollowerRatio(filteredFollowers.length, filteredFollowing.length),
                     verifiedCount: filteredFollowers.filter(u => u.isVerified).length + filteredFollowing.filter(u => u.isVerified).length,
                     privateCount: 0 // Placeholder as standard JSON export doesn't include privacy status
                 };
@@ -1650,7 +1751,7 @@
 
             if (elRatioVal) elRatioVal.textContent = a.ratio + '%';
             if (elRatioPerc) elRatioPerc.textContent = a.ratio + '%';
-            if (elRatioBar) elRatioBar.style.width = a.ratio + '%';
+            if (elRatioBar) elRatioBar.style.width = Math.min(100, Math.max(0, a.ratio)) + '%';
             if (elRatioStatus) {
                 const t = translations[state.lang];
                 if (a.ratio > 80) {
@@ -1684,7 +1785,7 @@
             const elLandPriv = document.getElementById('landing-stat-private');
 
             if (elLandRatio) elLandRatio.textContent = a.ratio + '%';
-            if (elLandBar) elLandBar.style.width = a.ratio + '%';
+            if (elLandBar) elLandBar.style.width = Math.min(100, Math.max(0, a.ratio)) + '%';
             if (elLandRate) {
                 const rate = Math.round((a.mutual.length / Math.max(1, a.followers.length)) * 100);
                 elLandRate.textContent = rate + '%';
@@ -1760,21 +1861,21 @@
                                 <div class="flex items-center gap-3 min-w-0">
                                     <div class="text-xs font-mono text-gray-500 w-6 shrink-0">#${startIdx + i + 1}</div>
                                     <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary/20 to-secondary/20 flex items-center justify-center font-bold text-xs text-primary shrink-0">
-                                        ${u.username[0].toUpperCase()}
+                                        ${escapeHtml(u.username.charAt(0).toUpperCase() || '?')}
                                     </div>
                                     <div class="flex flex-col min-w-0">
                                         <span class="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-1 min-w-0">
-                                            <span class="truncate">${u.username}</span>
+                                            <span class="truncate">${escapeHtml(u.username)}</span>
                                             ${u.isVerified ? '<span class="material-icons-round text-blue-400 text-[12px]">verified</span>' : ''}
                                         </span>
                                         <span class="text-[10px] text-gray-500 uppercase tracking-tighter truncate">${translations[state.lang].instagram_profile}</span>
                                     </div>
                                 </div>
                                 <div class="flex items-center justify-start sm:justify-end gap-2 w-full sm:w-auto flex-wrap sm:flex-nowrap">
-                                    <button type="button" onclick='toggleBookmark(${JSON.stringify(u.username)})' class="p-2 rounded-xl border shrink-0 ${state.view.bookmark === u.username ? 'border-primary/50 bg-primary/10 text-primary' : 'border-border-light dark:border-white/10 text-gray-400 hover:text-primary hover:border-primary/30 hover:bg-primary/10'} transition-all" title="${translations[state.lang].title_bookmark}">
+                                    <button type="button" aria-label="${translations[state.lang].title_bookmark} @${escapeHtmlAttribute(u.username)}" onclick="toggleBookmark(${escapeHtmlAttribute(JSON.stringify(u.username))})" class="p-2 rounded-xl border shrink-0 ${state.view.bookmark === u.username ? 'border-primary/50 bg-primary/10 text-primary' : 'border-border-light dark:border-white/10 text-gray-400 hover:text-primary hover:border-primary/30 hover:bg-primary/10'} transition-all" title="${translations[state.lang].title_bookmark}">
                                         <span class="material-icons-round text-sm">${state.view.bookmark === u.username ? 'bookmark' : 'bookmark_border'}</span>
                                     </button>
-                                    <button type="button" onclick='hideUser(${JSON.stringify(u.username)})' class="flex items-center gap-2 px-3 py-2 min-h-[38px] rounded-xl border border-border-light dark:border-white/10 text-gray-400 hover:text-red-500 hover:border-red-500/30 hover:bg-red-500/10 transition-all font-medium shrink-0" title="${translations[state.lang].title_hide}">
+                                    <button type="button" aria-label="${translations[state.lang].title_hide} @${escapeHtml(u.username)}" onclick="hideUser(${escapeHtmlAttribute(JSON.stringify(u.username))})" class="flex items-center gap-2 px-3 py-2 min-h-[38px] rounded-xl border border-border-light dark:border-white/10 text-gray-400 hover:text-red-500 hover:border-red-500/30 hover:bg-red-500/10 transition-all font-medium shrink-0" title="${translations[state.lang].title_hide}">
                                         <span class="material-icons-round text-sm">visibility_off</span>
                                         <span class="text-[11px]">${translations[state.lang].hide_button}</span>
                                     </button>
@@ -1920,11 +2021,11 @@
         function toggleBookmark(username) {
             if (state.view.bookmark === username) {
                 state.view.bookmark = null;
-                localStorage.removeItem('followcheck_bookmark');
+                removeStoredValue('followcheck_bookmark');
                 showToast(translations[state.lang].bookmark_removed, 'info');
             } else {
                 state.view.bookmark = username;
-                localStorage.setItem('followcheck_bookmark', username);
+                writeStoredValue('followcheck_bookmark', username);
                 showToast(`${translations[state.lang].bookmark_added}: @${username}`, 'success');
             }
             updateMobileBookmarkButton();
@@ -1950,21 +2051,21 @@
             const hiddenNormalized = state.view.hiddenUsers.map(u => u.toLowerCase());
             if (!hiddenNormalized.includes(normalized)) {
                 state.view.hiddenUsers.push(username);
-                localStorage.setItem('followcheck_hidden', JSON.stringify(state.view.hiddenUsers));
+                writeStoredValue('followcheck_hidden', JSON.stringify(state.view.hiddenUsers));
                 // Remove from current analysis lists
                 if (state.currentAnalysis) {
                     state.currentAnalysis.notFollowingBack = state.currentAnalysis.notFollowingBack.filter(u => u.username.toLowerCase() !== normalized);
                     state.currentAnalysis.mutual = state.currentAnalysis.mutual.filter(u => u.username.toLowerCase() !== normalized);
                     state.currentAnalysis.followers = state.currentAnalysis.followers.filter(u => u.username.toLowerCase() !== normalized);
                     state.currentAnalysis.following = state.currentAnalysis.following.filter(u => u.username.toLowerCase() !== normalized);
-                    state.currentAnalysis.ratio = Math.round((state.currentAnalysis.followers.length / Math.max(1, state.currentAnalysis.following.length)) * 100);
+                    state.currentAnalysis.ratio = calculateFollowerRatio(state.currentAnalysis.followers.length, state.currentAnalysis.following.length);
                     state.currentAnalysis.verifiedCount = state.currentAnalysis.followers.filter(u => u.isVerified).length + state.currentAnalysis.following.filter(u => u.isVerified).length;
 
                     // Update history to save the hidden state
                     const historyIndex = state.history.findIndex(h => h.date === state.currentAnalysis.date);
                     if (historyIndex !== -1) {
                         state.history[historyIndex] = state.currentAnalysis;
-                        localStorage.setItem('followcheck_history', JSON.stringify(state.history));
+                        writeStoredValue('followcheck_history', JSON.stringify(state.history));
                         updateHistoryDisplay();
                     }
                 }
@@ -1984,7 +2085,7 @@
             if (!Array.isArray(state.history)) state.history = [];
             state.history.unshift(state.currentAnalysis);
             if (state.history.length > 20) state.history.pop();
-            localStorage.setItem('followcheck_history', JSON.stringify(state.history));
+            writeStoredValue('followcheck_history', JSON.stringify(state.history));
             updateHistoryDisplay();
         }
 
@@ -2024,7 +2125,7 @@
                 state.currentAnalysis.following = state.currentAnalysis.following.filter(u => !hidden.has(u.username.toLowerCase()));
                 state.currentAnalysis.notFollowingBack = state.currentAnalysis.notFollowingBack.filter(u => !hidden.has(u.username.toLowerCase()));
                 state.currentAnalysis.mutual = state.currentAnalysis.mutual.filter(u => !hidden.has(u.username.toLowerCase()));
-                state.currentAnalysis.ratio = Math.round((state.currentAnalysis.followers.length / Math.max(1, state.currentAnalysis.following.length)) * 100);
+                state.currentAnalysis.ratio = calculateFollowerRatio(state.currentAnalysis.followers.length, state.currentAnalysis.following.length);
                 state.currentAnalysis.verifiedCount = state.currentAnalysis.followers.filter(u => u.isVerified).length + state.currentAnalysis.following.filter(u => u.isVerified).length;
             }
 

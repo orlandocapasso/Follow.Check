@@ -274,18 +274,18 @@
     <header class="fixed top-0 left-0 right-0 z-50 glass">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
-                <div class="flex items-center gap-2 cursor-pointer" onclick="showPage('landing')">
-                    <i data-lucide="instagram" class="w-6 h-6 text-primary"></i>
+                <button type="button" aria-label="FollowCheck, pagina iniziale" class="flex items-center gap-2 bg-transparent border-0 text-inherit cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" onclick="showPage('landing')">
+                    <i data-lucide="camera" aria-hidden="true" class="w-6 h-6 text-primary"></i>
                     <span class="font-heading font-bold text-lg">FollowCheck</span>
-                </div>
+                </button>
                 <div class="flex items-center gap-3">
-                    <button onclick="showPage('dashboard')"
+<button type="button" aria-label="Storico analisi" title="Storico analisi" onclick="showPage('dashboard')"
                         class="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-surface-highlight text-text-secondary hover:text-text-primary transition-colors">
-                        <i data-lucide="history" class="w-4 h-4"></i><span class="hidden sm:inline">Storico</span>
+                        <i data-lucide="history" aria-hidden="true" class="w-4 h-4"></i><span class="hidden sm:inline">Storico</span>
                     </button>
-                    <button onclick="toggleTheme()"
+<button type="button" onclick="toggleTheme()" aria-label="Cambia tema" title="Cambia tema"
                         class="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-surface-highlight text-text-secondary hover:text-text-primary transition-colors">
-                        <i data-lucide="sun" id="theme-icon" class="w-4 h-4"></i>
+                        <i data-lucide="sun" id="theme-icon" aria-hidden="true" class="w-4 h-4"></i>
                     </button>
                     <!-- GitHub link removed -->
                 </div>
@@ -302,7 +302,7 @@
             <div class="text-center mb-16 animate-fadeIn w-full">
                 <div
                     class="inline-flex items-center justify-center p-3 mb-6 rounded-2xl bg-surface-highlight border border-border shadow-glow">
-                    <i data-lucide="instagram" class="w-8 h-8 text-primary"></i>
+                    <i data-lucide="camera" aria-hidden="true" class="w-8 h-8 text-primary"></i>
                 </div>
                 <h1
                     class="font-heading text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6 text-text-primary">
@@ -316,11 +316,11 @@
 
             <!-- Upload -->
             <div class="w-full max-w-3xl grid md:grid-cols-2 gap-6 animate-slideUp" style="animation-delay: 0.1s;">
-                <div id="drop-followers"
-                    class="upload-zone group border border-border bg-surface hover:bg-surface-highlight rounded-2xl p-10 text-center cursor-pointer relative transition-all duration-300 hover:shadow-glow hover:border-primary/50"
-                    onclick="document.getElementById('file-followers').click()">
-                    <input type="file" id="file-followers" accept=".json" class="hidden"
-                        onchange="handleFileSelect('followers')">
+                <label id="drop-followers"
+                    class="upload-zone group border border-border bg-surface hover:bg-surface-highlight focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-surface rounded-2xl p-10 text-center cursor-pointer relative transition-all duration-300 hover:shadow-glow hover:border-primary/50"
+                    for="file-followers">
+                    <input type="file" id="file-followers" accept=".json,application/json" class="sr-only"
+                        aria-describedby="followers-file-hint" onchange="handleFileSelect('followers')">
                     <div id="content-followers"
                         class="space-y-4 text-text-secondary transition-transform group-hover:scale-105 duration-300">
                         <div
@@ -330,18 +330,17 @@
                         </div>
                         <div>
                             <p class="font-bold text-text-primary text-lg">Carica Follower</p>
-                            <p
-                                class="text-text-muted text-sm mt-1 font-mono bg-surface-highlight inline-block px-2 py-0.5 rounded">
-                                followers_1.json</p>
+                            <p id="followers-file-hint"
+                                class="text-text-muted text-sm mt-1 font-mono bg-surface-highlight inline-block px-2 py-0.5 rounded">followers_1.json</p>
                         </div>
                     </div>
-                </div>
+                </label>
 
-                <div id="drop-following"
-                    class="upload-zone group border border-border bg-surface hover:bg-surface-highlight rounded-2xl p-10 text-center cursor-pointer relative transition-all duration-300 hover:shadow-glow hover:border-primary/50"
-                    onclick="document.getElementById('file-following').click()">
-                    <input type="file" id="file-following" accept=".json" class="hidden"
-                        onchange="handleFileSelect('following')">
+                <label id="drop-following"
+                    class="upload-zone group border border-border bg-surface hover:bg-surface-highlight focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-surface rounded-2xl p-10 text-center cursor-pointer relative transition-all duration-300 hover:shadow-glow hover:border-primary/50"
+                    for="file-following">
+                    <input type="file" id="file-following" accept=".json,application/json" class="sr-only"
+                        aria-describedby="following-file-hint" onchange="handleFileSelect('following')">
                     <div id="content-following"
                         class="space-y-4 text-text-secondary transition-transform group-hover:scale-105 duration-300">
                         <div
@@ -351,12 +350,11 @@
                         </div>
                         <div>
                             <p class="font-bold text-text-primary text-lg">Carica Seguiti</p>
-                            <p
-                                class="text-text-muted text-sm mt-1 font-mono bg-surface-highlight inline-block px-2 py-0.5 rounded">
-                                following.json</p>
+                            <p id="following-file-hint"
+                                class="text-text-muted text-sm mt-1 font-mono bg-surface-highlight inline-block px-2 py-0.5 rounded">following.json</p>
                         </div>
                     </div>
-                </div>
+                </label>
             </div>
 
             <!-- Tutorial Section -->
@@ -387,7 +385,7 @@
                 <div id="tutorial-content-video" class="hidden w-full max-w-3xl mx-auto">
                     <div
                         class="relative w-full rounded-2xl overflow-hidden border border-border shadow-2xl bg-black aspect-video group">
-                        <video controls class="w-full h-full object-contain" poster="" id="tutorial-player">
+                        <video controls class="w-full h-full object-contain" poster="" id="tutorial-player" aria-label="Video tutorial per esportare i dati">
                             <source src="videotutorial2.mp4" type="video/mp4">
                             Il tuo browser non supporta il tag video.
                         </video>
@@ -549,7 +547,7 @@
                             <div class="relative">
                                 <i data-lucide="search"
                                     class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-text-secondary"></i>
-                                <input type="text" id="search-input" placeholder="Cerca username o nome..."
+                                <input type="text" id="search-input" aria-label="Cerca username o nome" placeholder="Cerca username o nome..."
                                     class="bg-surface border border-border rounded-full py-2 pl-10 pr-4 text-sm w-full sm:w-64 focus:outline-none focus:border-primary/50 text-text-primary placeholder-text-muted transition-all"
                                     oninput="handleSearch(this.value)">
                             </div>
@@ -734,7 +732,7 @@
     </main>
 
     <!-- Loading Overlay -->
-    <div id="loading-overlay" class="loading-overlay hidden">
+    <div id="loading-overlay" class="loading-overlay hidden" role="status" aria-live="polite" aria-label="Analisi in corso">
         <div class="animate-pulse mb-4">
             <i data-lucide="loader-circle" class="w-16 h-16 text-primary animate-spin"></i>
         </div>
@@ -746,18 +744,58 @@
     </div>
 
     <!-- Toast -->
-    <div id="toast" class="toast">
-        <div id="toast-icon"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div id="toast-icon" aria-hidden="true"></div>
         <span id="toast-message">Notification</span>
     </div>
 
     <script>
+        function readStoredJson(key, fallback) {
+            try {
+                const value = localStorage.getItem(key);
+                return value ? JSON.parse(value) : fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function readStoredValue(key, fallback = null) {
+            try {
+                return localStorage.getItem(key) ?? fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function writeStoredValue(key, value) {
+            try {
+                localStorage.setItem(key, value);
+                return true;
+            } catch {
+                return false;
+            }
+        }
+
+        function removeStoredValue(key) {
+            try {
+                localStorage.removeItem(key);
+            } catch {
+                return false;
+            }
+            return true;
+        }
+
+        function calculateFollowRatio(followersCount, followingCount) {
+            if (followingCount === 0) return followersCount > 0 ? 100 : 0;
+            return Math.min(100, (followersCount / followingCount) * 100);
+        }
+
         // App State
         let state = {
             followers: null,
             following: null,
             currentAnalysis: null,
-            history: JSON.parse(localStorage.getItem('followcheck_history')) || [],
+            history: Array.isArray(readStoredJson('followcheck_history', [])) ? readStoredJson('followcheck_history', []) : [],
             view: {
                 currentTab: 'not-following-back', // 'not-following-back' or 'you-dont-follow'
                 searchQuery: '',
@@ -765,7 +803,7 @@
                 itemsPerPage: 50,
                 sortBy: 'username', // 'index', 'username', 'name'
                 sortOrder: 'asc', // 'asc' or 'desc'
-                bookmark: localStorage.getItem('followcheck_bookmark') || null
+                bookmark: readStoredValue('followcheck_bookmark')
             }
         };
 
@@ -790,7 +828,7 @@
             lucide.createIcons();
 
             // Set theme from localStorage
-            if (localStorage.getItem('fc_theme') === 'light') {
+            if (readStoredValue('fc_theme') === 'light') {
                 document.documentElement.classList.remove('dark');
                 document.getElementById('theme-icon').setAttribute('data-lucide', 'moon');
                 lucide.createIcons();
@@ -812,7 +850,7 @@
         function toggleTheme() {
             document.documentElement.classList.toggle('dark');
             const isDark = document.documentElement.classList.contains('dark');
-            localStorage.setItem('fc_theme', isDark ? 'dark' : 'light');
+            writeStoredValue('fc_theme', isDark ? 'dark' : 'light');
             document.getElementById('theme-icon').setAttribute('data-lucide', isDark ? 'sun' : 'moon');
             lucide.createIcons();
         }
@@ -900,7 +938,7 @@
 
         // Process uploaded file
         function handleFile(file, type) {
-            if (!file.name.endsWith('.json')) {
+            if (!file.name.toLowerCase().endsWith('.json')) {
                 showToast('Seleziona un file JSON valido', 'error');
                 return;
             }
@@ -918,7 +956,7 @@
                     const contentEl = document.getElementById(`content-${type}`);
                     contentEl.innerHTML = `
                 <i data-lucide="check-circle" class="w-12 h-12 mx-auto text-status-success"></i>
-                <p class="font-medium text-white">${file.name}</p>
+                <p class="font-medium text-white">${escapeHtml(file.name)}</p>
                 <p class="text-status-success text-sm mt-1">Caricato correttamente</p>
                 <p class="text-text-muted text-xs">${type === 'followers' ? 'Follower caricati' : 'Seguiti caricati'}</p>
             `;
@@ -1134,8 +1172,7 @@
                     notFollowingBackCount: notFollowingBack.length,
                     youDontFollowCount: youDontFollow.length,
                     mutualFollowsCount: following.length - notFollowingBack.length,
-                    followRatio: followers.length > 0 ?
-                        Math.min(100, (followers.length / following.length) * 100) : 0,
+followRatio: calculateFollowRatio(followers.length, following.length),
                     followbackRate: following.length > 0 ?
                         ((following.length - notFollowingBack.length) / following.length * 100) : 0
                 };
@@ -1145,7 +1182,7 @@
                 // Save to history
                 state.history.unshift(analysis);
                 if (state.history.length > 10) state.history = state.history.slice(0, 10);
-                localStorage.setItem('followcheck_history', JSON.stringify(state.history));
+                writeStoredValue('followcheck_history', JSON.stringify(state.history));
 
                 // Update results display
                 displayAnalysisOverview(analysis);
@@ -1281,7 +1318,7 @@
             pageItems.forEach((user, i) => {
                 const isBookmarked = state.view.bookmark === user.username;
                 html += `
-            <tr class="result-item border-t border-border hover:bg-white/5 transition-colors ${isBookmarked ? 'bg-primary/5 ring-1 ring-inset ring-primary/30' : ''}" id="user-row-${user.username}">
+            <tr class="result-item border-t border-border hover:bg-white/5 transition-colors ${isBookmarked ? 'bg-primary/5 ring-1 ring-inset ring-primary/30' : ''}" id="user-row-${encodeURIComponent(user.username)}">
                 <td class="p-4 text-text-muted text-sm w-16">${startIdx + i + 1}</td>
                 <td class="p-4">
                     <div class="flex flex-col">
@@ -1294,7 +1331,7 @@
                 </td>
                 <td class="p-4">
                     <div class="flex items-center gap-3">
-                        <button onclick="toggleBookmark('${escapeHtml(user.username)}')" 
+                        <button onclick="toggleBookmark(${escapeHtmlAttribute(JSON.stringify(user.username))})"
                                 class="p-2 rounded-lg border border-border hover:border-text-secondary text-text-secondary hover:text-text-primary transition-colors ${isBookmarked ? 'bg-primary/10 border-primary text-primary' : 'bg-surface'}"
                                 title="Segnalibro">
                             <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-primary' : ''}"></i>
@@ -1304,7 +1341,7 @@
                             <i data-lucide="external-link" class="w-4 h-4"></i>
                             Apri Profilo
                         </a>
-                        <button onclick="copyUsername('${escapeHtml(user.username)}')" 
+                        <button onclick="copyUsername(${escapeHtmlAttribute(JSON.stringify(user.username))})"
                                 class="flex items-center gap-2 bg-surface border border-border hover:border-text-secondary text-text-secondary hover:text-text-primary px-4 py-2 rounded-lg text-sm font-medium transition-colors">
                             <i data-lucide="copy" class="w-4 h-4"></i>
                             Copia
@@ -1363,10 +1400,10 @@
         function toggleBookmark(username) {
             if (state.view.bookmark === username) {
                 state.view.bookmark = null;
-                localStorage.removeItem('followcheck_bookmark');
+                removeStoredValue('followcheck_bookmark');
             } else {
                 state.view.bookmark = username;
-                localStorage.setItem('followcheck_bookmark', username);
+                writeStoredValue('followcheck_bookmark', username);
             }
             renderCurrentView();
             updateBookmarkButton();
@@ -1469,10 +1506,20 @@
 
 
         // Escape HTML
-        function escapeHtml(text) {
+function escapeHtml(text) {
             const div = document.createElement('div');
-            div.textContent = text;
+            div.textContent = text ?? '';
             return div.innerHTML;
+        }
+
+        function escapeHtmlAttribute(value) {
+            return String(value).replace(/[&<>"']/g, (character) => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[character]);
         }
 
         // Update history display
